@@ -1,0 +1,5 @@
+{
+  "name": "tuvi",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"]
+}

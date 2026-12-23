@@ -1,0 +1,27 @@
+{
+  "name": "@tuvi/api",
+  "version": "0.1.0",
+  "description": "API tử vi: iztro lập lá số, kho luật từ Tử Vi Đẩu Số Toàn Thư, Gemini viết bài luận",
+  "main": "src/server.js",
+  "scripts": {
+    "build-kho": "node kho-luat/nguon/sao-meta.js && node kho-luat/nguon/build.js",
+    "chay-thu": "node chay-thu.js",
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "migrate": "node src/db/migrate.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "iztro": "2.7.1",
+    "pg": "^8.23.1"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}

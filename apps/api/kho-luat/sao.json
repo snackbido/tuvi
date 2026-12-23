@@ -1,0 +1,509 @@
+{
+ "meta": {
+  "nguon": "Tử Vi Đẩu Số Toàn Thư (Hi Di Trần Đoàn; Vũ Tài Lục dịch và bình chú)",
+  "ghi": "Bảng độ sáng theo sách được tóm từ phần mô tả từng sao (Toàn Thư và lời bình). Chỗ sách không nói thì chương trình dùng độ sáng của iztro."
+ },
+ "chinhTinh": [
+  "Tử Vi",
+  "Thiên Cơ",
+  "Thái Dương",
+  "Vũ Khúc",
+  "Thiên Đồng",
+  "Liêm Trinh",
+  "Thiên Phủ",
+  "Thái Âm",
+  "Tham Lang",
+  "Cự Môn",
+  "Thiên Tướng",
+  "Thiên Lương",
+  "Thất Sát",
+  "Phá Quân"
+ ],
+ "doiTen": {
+  "Hàm Trì": "Đào Hoa",
+  "Thiên Diêu": "Thiên Riêu",
+  "Phụng Các": "Phượng Các",
+  "Đài Phụ": "Thai Phụ",
+  "Lưu Kình": "Lưu Dương"
+ },
+ "vongBacSi": {
+  "Bác Sỹ": "Bác Sĩ",
+  "Lực Sỹ": "Lực Sĩ"
+ },
+ "vongThaiTue": {
+  "Tuế Kiện": "Thái Tuế",
+  "Hối Khí": "Thiếu Dương",
+  "Quán Tác": "Thiếu Âm",
+  "Tiểu Hao": "Tử Phù",
+  "Đại Hao": "Tuế Phá",
+  "Thiên Đức": "Phúc Đức",
+  "Bệnh Phù": "Trực Phù"
+ },
+ "iztroDoSang": {
+  "Miếu": "Miếu",
+  "Vượng": "Vượng",
+  "Đắc": "Đắc",
+  "Lợi": "Lợi",
+  "Bình": "Bình",
+  "Bất": "Bất",
+  "Hãm": "Hãm"
+ },
+ "doSangTheoSach": {
+  "Tử Vi": {
+   "Miếu": [
+    "Dần",
+    "Ngọ"
+   ],
+   "Vượng": [
+    "Thân",
+    "Hợi",
+    "Thìn",
+    "Tị",
+    "Tý",
+    "Sửu",
+    "Mùi"
+   ],
+   "Bình": [
+    "Mão",
+    "Dậu"
+   ]
+  },
+  "Thiên Cơ": {
+   "Miếu": [
+    "Tý",
+    "Ngọ"
+   ],
+   "Bình": [
+    "Tị",
+    "Hợi",
+    "Thìn",
+    "Tuất"
+   ],
+   "Hãm": [
+    "Sửu",
+    "Mùi"
+   ]
+  },
+  "Thái Dương": {
+   "Miếu": [
+    "Ngọ",
+    "Mão"
+   ],
+   "Vượng": [
+    "Dần",
+    "Thìn",
+    "Tị"
+   ],
+   "Hãm": [
+    "Tuất",
+    "Hợi",
+    "Tý"
+   ]
+  },
+  "Vũ Khúc": {
+   "Miếu": [
+    "Sửu",
+    "Mùi",
+    "Tuất"
+   ],
+   "Vượng": [
+    "Tý",
+    "Ngọ"
+   ],
+   "Bình": [
+    "Tị",
+    "Hợi"
+   ]
+  },
+  "Thiên Đồng": {
+   "Miếu": [
+    "Tị",
+    "Hợi"
+   ],
+   "Vượng": [
+    "Tý",
+    "Thân"
+   ],
+   "Hãm": [
+    "Ngọ",
+    "Sửu",
+    "Mùi",
+    "Dậu"
+   ]
+  },
+  "Liêm Trinh": {
+   "Miếu": [
+    "Dần",
+    "Thân"
+   ],
+   "Bình": [
+    "Tý",
+    "Ngọ",
+    "Thìn",
+    "Tuất",
+    "Sửu",
+    "Mùi"
+   ],
+   "Hãm": [
+    "Tị",
+    "Hợi",
+    "Dậu",
+    "Mão"
+   ]
+  },
+  "Thiên Phủ": {
+   "Miếu": [
+    "Tý",
+    "Sửu",
+    "Dần",
+    "Mùi"
+   ],
+   "Vượng": [
+    "Ngọ",
+    "Mão",
+    "Thìn",
+    "Tuất"
+   ],
+   "Bình": [
+    "Dậu",
+    "Tị",
+    "Thân",
+    "Hợi"
+   ]
+  },
+  "Thái Âm": {
+   "Miếu": [
+    "Dậu",
+    "Hợi",
+    "Tuất"
+   ],
+   "Vượng": [
+    "Tý",
+    "Sửu"
+   ],
+   "Hãm": [
+    "Ngọ",
+    "Dần",
+    "Thìn",
+    "Tị",
+    "Mão"
+   ]
+  },
+  "Tham Lang": {
+   "Miếu": [
+    "Thìn",
+    "Tuất",
+    "Sửu",
+    "Mùi"
+   ],
+   "Vượng": [
+    "Ngọ"
+   ],
+   "Hãm": [
+    "Hợi",
+    "Mão",
+    "Dậu"
+   ]
+  },
+  "Cự Môn": {
+   "Miếu": [
+    "Mão",
+    "Dậu",
+    "Dần",
+    "Thân"
+   ],
+   "Vượng": [
+    "Tý",
+    "Ngọ",
+    "Hợi"
+   ],
+   "Hãm": [
+    "Tị",
+    "Thìn",
+    "Tuất",
+    "Sửu",
+    "Mùi"
+   ]
+  },
+  "Thiên Tướng": {
+   "Miếu": [
+    "Tý",
+    "Ngọ",
+    "Dần",
+    "Thân"
+   ],
+   "Đắc": [
+    "Tị",
+    "Hợi",
+    "Sửu",
+    "Mùi"
+   ],
+   "Hãm": [
+    "Mão",
+    "Dậu"
+   ]
+  },
+  "Thiên Lương": {
+   "Miếu": [
+    "Tuất",
+    "Thìn",
+    "Ngọ"
+   ],
+   "Vượng": [
+    "Sửu",
+    "Mùi",
+    "Tý",
+    "Mão",
+    "Dần",
+    "Thân"
+   ],
+   "Hãm": [
+    "Tị",
+    "Hợi",
+    "Dậu"
+   ]
+  },
+  "Thất Sát": {
+   "Miếu": [
+    "Dần",
+    "Thân",
+    "Tý",
+    "Ngọ"
+   ],
+   "Bình": [
+    "Sửu",
+    "Mùi",
+    "Thìn",
+    "Tuất",
+    "Mão",
+    "Dậu",
+    "Tị",
+    "Hợi"
+   ]
+  },
+  "Phá Quân": {
+   "Miếu": [
+    "Tý",
+    "Ngọ"
+   ],
+   "Vượng": [
+    "Thìn",
+    "Tuất",
+    "Sửu",
+    "Mùi"
+   ],
+   "Hãm": [
+    "Tị",
+    "Hợi",
+    "Dần",
+    "Thân",
+    "Mão",
+    "Dậu"
+   ]
+  },
+  "Văn Xương": {
+   "Miếu": [
+    "Tị",
+    "Dậu",
+    "Sửu"
+   ],
+   "Lợi": [
+    "Thân",
+    "Tý",
+    "Thìn",
+    "Hợi",
+    "Mão",
+    "Mùi"
+   ],
+   "Hãm": [
+    "Dần",
+    "Ngọ",
+    "Tuất"
+   ]
+  },
+  "Văn Khúc": {
+   "Miếu": [
+    "Tý",
+    "Thìn",
+    "Tị",
+    "Dậu",
+    "Sửu"
+   ],
+   "Vượng": [
+    "Hợi",
+    "Mão",
+    "Mùi"
+   ],
+   "Hãm": [
+    "Ngọ",
+    "Tuất"
+   ]
+  },
+  "Kình Dương": {
+   "Miếu": [
+    "Thìn",
+    "Tuất",
+    "Sửu",
+    "Mùi"
+   ],
+   "Vượng": [
+    "Tý",
+    "Hợi",
+    "Thân"
+   ],
+   "Hãm": [
+    "Mão",
+    "Tị",
+    "Dậu",
+    "Ngọ"
+   ]
+  },
+  "Đà La": {
+   "Miếu": [
+    "Thìn",
+    "Tuất",
+    "Sửu",
+    "Mùi"
+   ],
+   "Bình": [
+    "Tị",
+    "Hợi"
+   ],
+   "Hãm": [
+    "Mão",
+    "Dậu"
+   ]
+  },
+  "Hỏa Tinh": {
+   "Miếu": [
+    "Dần",
+    "Ngọ",
+    "Tuất"
+   ],
+   "Bình": [
+    "Tị",
+    "Dậu",
+    "Sửu"
+   ],
+   "Hãm": [
+    "Hợi"
+   ]
+  },
+  "Thiên Mã": {
+   "Đắc": [
+    "Dần",
+    "Thân",
+    "Tị"
+   ]
+  }
+ },
+ "ghiDoSang": {
+  "Thiên Cơ": "Bài thơ trong sách thêm Thìn Tuất là miếu.",
+  "Tham Lang": "Ở Tý sách còn bàn cãi (chưa xếp).",
+  "Thiên Tướng": "Phú nôm cho Thìn Tuất là miếu.",
+  "Hỏa Tinh": "Tử vi Việt thêm Tý, Mão là hãm."
+ },
+ "nguHanh": {
+  "Tử Vi": "Thổ",
+  "Thiên Cơ": "Mộc",
+  "Thái Dương": "Hỏa",
+  "Vũ Khúc": "Kim",
+  "Thiên Đồng": "Thủy (Kim)",
+  "Liêm Trinh": "Hỏa",
+  "Thiên Phủ": "Thổ",
+  "Thái Âm": "Thủy",
+  "Tham Lang": "Thủy (Mộc)",
+  "Cự Môn": "Thủy",
+  "Thiên Tướng": "Thủy",
+  "Thiên Lương": "Thổ",
+  "Thất Sát": "Hỏa",
+  "Phá Quân": "Thủy",
+  "Văn Xương": "Kim",
+  "Văn Khúc": "Kim",
+  "Tả Phù": "Thổ",
+  "Hữu Bật": "Thủy",
+  "Lộc Tồn": "Thổ",
+  "Thiên Khôi": "Hỏa",
+  "Thiên Việt": "Hỏa",
+  "Kình Dương": "Kim",
+  "Đà La": "Kim",
+  "Hỏa Tinh": "Hỏa",
+  "Linh Tinh": "Hỏa",
+  "Địa Không": "Hỏa",
+  "Địa Kiếp": "Hỏa",
+  "Thiên Mã": "Hỏa",
+  "Hóa Lộc": "Thổ",
+  "Hóa Quyền": "Mộc",
+  "Hóa Khoa": "Thủy",
+  "Hóa Kỵ": "Thủy",
+  "Thiên Thương": "Thủy",
+  "Thiên Sứ": "Thủy",
+  "Thái Tuế": "Hỏa",
+  "Lực Sĩ": "Hỏa",
+  "Đại Hao": "Hỏa",
+  "Tiểu Hao": "Hỏa",
+  "Tấu Thư": "Kim",
+  "Hỷ Thần": "Hỏa",
+  "Tang Môn": "Mộc",
+  "Quan Phù": "Hỏa",
+  "Hồng Loan": "Thủy",
+  "Thiên Hỷ": "Thủy",
+  "Bác Sĩ": "Thủy",
+  "Thanh Long": "Thủy",
+  "Tướng Quân": "Mộc",
+  "Phi Liêm": "Hỏa",
+  "Phục Binh": "Hỏa",
+  "Bạch Hổ": "Kim",
+  "Điếu Khách": "Hỏa",
+  "Thiên Riêu": "Thủy",
+  "Thiên Y": "Thủy",
+  "Long Trì": "Thủy",
+  "Tam Thai": "Thổ",
+  "Ân Quang": "Hỏa",
+  "Thai Phụ": "Thổ",
+  "Thiên Quan": "Hỏa",
+  "Đào Hoa": "Mộc",
+  "Thiên Hư": "Thủy",
+  "Phượng Các": "Mộc (Kim)",
+  "Bát Tọa": "Thổ",
+  "Thiên Quý": "Thổ",
+  "Phong Cáo": "Thổ",
+  "Thiên Phúc": "Thổ",
+  "Thiên Khốc": "Kim",
+  "Cô Thần": "Hỏa",
+  "Quả Tú": "Hỏa"
+ },
+ "ghiNguHanh": "Hành của Văn Khúc, Hữu Bật có bản ghi khác nhau (Văn Khúc Thủy, Hữu Bật Thổ ở nhiều sách Việt).",
+ "napAm": [
+  "Hải Trung Kim",
+  "Lô Trung Hỏa",
+  "Đại Lâm Mộc",
+  "Lộ Bàng Thổ",
+  "Kiếm Phong Kim",
+  "Sơn Đầu Hỏa",
+  "Giản Hạ Thủy",
+  "Thành Đầu Thổ",
+  "Bạch Lạp Kim",
+  "Dương Liễu Mộc",
+  "Tuyền Trung Thủy",
+  "Ốc Thượng Thổ",
+  "Tích Lịch Hỏa",
+  "Tùng Bách Mộc",
+  "Trường Lưu Thủy",
+  "Sa Trung Kim",
+  "Sơn Hạ Hỏa",
+  "Bình Địa Mộc",
+  "Bích Thượng Thổ",
+  "Kim Bạch Kim",
+  "Phú Đăng Hỏa",
+  "Thiên Hà Thủy",
+  "Đại Dịch Thổ",
+  "Thoa Xuyến Kim",
+  "Tang Đố Mộc",
+  "Đại Khê Thủy",
+  "Sa Trung Thổ",
+  "Thiên Thượng Hỏa",
+  "Thạch Lựu Mộc",
+  "Đại Hải Thủy"
+ ]
+}

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+build/
+out/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Tài liệu Spec Kit, chỉ giữ trên máy
+specs/
+.specify/
+.claude/
+
+# File văn bản và ghi chú, chỉ giữ trên máy
+*.txt
+*.md
+
+# Kho luật, chỉ giữ trên máy
+luat.json
