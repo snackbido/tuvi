@@ -21,7 +21,9 @@ function docGia(env) {
   if (moBan.some((p) => !Object.hasOwn(le, p))) throw new Error('PHAN_MO_BAN không hợp lệ');
   const tronGoi = soNguyenDuong(env, 'GIA_TRON_GOI', 69000);
   if (moBan.length > 1 && tronGoi >= moBan.reduce((t, p) => t + le[p], 0)) throw new Error('GIA_TRON_GOI phải rẻ hơn tổng giá lẻ các phần đang bán');
-  return { le, tronGoi, moBan };
+  const cung = { le: soNguyenDuong(env, 'GIA_CUNG', 19000), tronGoi: soNguyenDuong(env, 'GIA_GOI_CUNG', 149000) };
+  if (cung.tronGoi >= cung.le * 12) throw new Error('GIA_GOI_CUNG phải rẻ hơn 12 lần GIA_CUNG');
+  return { le, tronGoi, moBan, cung };
 }
 
 function docCauHinh(env) {

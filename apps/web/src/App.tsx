@@ -55,9 +55,10 @@ export default function App() {
           <>
             <h2 className="section-title">Lá số của bạn</h2>
             <ChartGrid laSo={xem.laSo} />
-            <h2 className="section-title">Luận giải</h2>
+            <h2 className="section-title">Tổng quan lá số</h2>
             <Reading key={xem.lan} thongTin={xem.thongTin} />
-            <Checkout key={`mua-${xem.lan}`} thongTin={xem.thongTin} namXem={xem.laSo.han?.namXem} onDaTra={taiLaiBaiMua} />
+            <Checkout key={`cung-${xem.lan}`} nhom="cung" thongTin={xem.thongTin} onDaTra={taiLaiBaiMua} />
+            <Checkout key={`han-${xem.lan}`} nhom="han" thongTin={xem.thongTin} namXem={xem.laSo.han?.namXem} onDaTra={taiLaiBaiMua} />
           </>
         ) : (
           <p className="empty">Lá số sẽ hiện ở đây sau khi bạn điền đủ ngày, giờ và giới tính.</p>

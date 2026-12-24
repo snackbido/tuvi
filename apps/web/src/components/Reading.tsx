@@ -1,54 +1,23 @@
-import { type BaiLuan, LoiApi, type Luat, type ThongTinSinh } from '@tuvi/shared';
+import { type BaiLuan, LoiApi, type ThongTinSinh } from '@tuvi/shared';
 import { useState } from 'react';
 import { api } from '../api';
 
-const NHOM_MA = /\[([A-Z]{2}\d?\d{3}(?:\s*,\s*[A-Z]{2}\d?\d{3})*)\]/g;
-
-/** Đoạn văn có mã luật bấm được; luật đang chọn hiện ngay dưới đoạn. */
-function Doan({ text, luat }: { text: string; luat: Map<string, Luat> }) {
-  const [chon, setChon] = useState<{ id: string; viTri: number } | null>(null);
-  const manh = text.split(NHOM_MA); // vị trí lẻ là nhóm mã
-  const r = chon && luat.get(chon.id);
-  return (
-    <>
-      <p>
-        {manh.map((m, i) =>
-          i % 2 === 0
-            ? m
-            : m.split(/\s*,\s*/).map((id) => {
-                const dangMo = chon?.viTri === i && chon.id === id;
-                return (
-                  <button key={`${i}-${id}`} type="button" className="code" aria-expanded={dangMo} onClick={() => setChon(dangMo ? null : { id, viTri: i })}>
-                    {id}
-                  </button>
-                );
-              }),
-        )}
-      </p>
-      {r && (
-        <div className="source">
-          <strong>{r.id}: {r.ten}</strong>
-          <p>{r.y}</p>
-          <p className="minor">
-            Khớp ở: {r.noi.map((n) => (n.chung ? 'nguyên tắc chung' : `${n.cung} (${n.chi})`)).join(', ')}. Nguồn: {r.nguon.muc}. {r.nguon.sach} (diễn ý).
-          </p>
-        </div>
-      )}
-    </>
-  );
-}
+// Mã luật chỉ để máy chủ kiểm bài có căn cứ, không hiện cho người đọc.
+const MA = '[A-Z]{2}\\d?\\d{3}';
+const NHOM_MA = new RegExp(`\\s*[[(]\\s*${MA}(?:[\\s,;]+(?:và\\s+)?${MA})*\\s*[\\])]`, 'g');
+const boMa = (text = '') => text.replace(NHOM_MA, '').trim();
 
 export default function Reading({ thongTin }: { thongTin: ThongTinSinh }) {
   const [dangGui, setDangGui] = useState(false);
   const [loi, setLoi] = useState('');
-  const [kq, setKq] = useState<{ baiLuan: BaiLuan; luat: Map<string, Luat> } | null>(null);
+  const [kq, setKq] = useState<BaiLuan | null>(null);
 
   async function xinLuan() {
     setDangGui(true);
     setLoi('');
     try {
       const r = await api.luanMienPhi(thongTin);
-      setKq({ baiLuan: r.baiLuan, luat: new Map(r.luatKhop.map((l) => [l.id, l])) });
+      setKq(r.baiLuan);
     } catch (e) {
       setLoi(e instanceof LoiApi ? e.message : 'Chưa viết được bài luận, hãy thử lại');
     } finally {
@@ -59,7 +28,7 @@ export default function Reading({ thongTin }: { thongTin: ThongTinSinh }) {
   if (!kq) {
     return (
       <div className="reading-start">
-        <p className="minor">Bài luận tổng quát miễn phí. Lá số, gồm ngày giờ sinh, được gửi cho dịch vụ AI Gemini của Google để viết bài.</p>
+        <p className="minor">Bài tổng quan lá số miễn phí. Muốn đọc kỹ từng cung hay vận hạn, xem các mục bên dưới. Lá số, gồm ngày giờ sinh, được gửi cho dịch vụ AI Gemini của Google để viết bài.</p>
         <button type="button" className="button" onClick={xinLuan} disabled={dangGui}>
           {dangGui ? 'Đang viết bài luận...' : loi ? 'Thử lại' : 'Xem luận giải'}
         </button>
@@ -69,22 +38,22 @@ export default function Reading({ thongTin }: { thongTin: ThongTinSinh }) {
     );
   }
 
-  return <BaiLuanView baiLuan={kq.baiLuan} luat={kq.luat} />;
+  return <BaiLuanView baiLuan={kq} />;
 }
 
-export function BaiLuanView({ baiLuan: b, luat }: { baiLuan: BaiLuan; luat: Map<string, Luat> }) {
+export function BaiLuanView({ baiLuan: b }: { baiLuan: BaiLuan }) {
   return (
     <article className="reading">
-      {b.tieuDe && <h3 className="reading-title">{b.tieuDe}</h3>}
-      {b.phe && <p className="motto">{b.phe}</p>}
-      {b.tomTat && <Doan text={b.tomTat} luat={luat} />}
+      {b.tieuDe && <h3 className="reading-title">{boMa(b.tieuDe)}</h3>}
+      {b.phe && <p className="motto">{boMa(b.phe)}</p>}
+      {b.tomTat && <p>{boMa(b.tomTat)}</p>}
       {b.phan?.map((p) => (
         <section key={p.muc}>
           <h4>{p.muc}</h4>
-          <Doan text={p.noiDung} luat={luat} />
+          <p>{boMa(p.noiDung)}</p>
         </section>
       ))}
-      <p className="minor">{b.luuY} Bài luận dựa trên sách cổ, chỉ để tham khảo.</p>
+      <p className="minor">{boMa(b.luuY)} Bài luận dựa trên sách cổ, chỉ để tham khảo.</p>
     </article>
   );
 }

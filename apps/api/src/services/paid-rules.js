@@ -1,7 +1,14 @@
-// Luật cho bài trả phí: nguyên tắc chung và luật khớp ở đúng cung hạn đó.
+// Luật cho bài trả phí: nguyên tắc chung và luật khớp ở đúng cung hạn hoặc đúng cung đang luận.
+const { CUNG, laPhanCung } = require('../core/cung');
+const { locGoc } = require('./free-rules');
 const NHAN = { dai_han: 'đại hạn', luu_nien: 'lưu niên', tieu_han: 'tiểu hạn' };
 
 function luatTraPhi(khop, loai) {
+  if (laPhanCung(loai)) {
+    return locGoc(khop)
+      .map((r) => ({ ...r, noi: r.noi.filter((n) => n.chung || n.cung === CUNG[loai]) }))
+      .filter((r) => r.noi.length > 0);
+  }
   const nhan = NHAN[loai];
   if (!nhan) throw new Error('Loại bài không đúng');
   return khop.flatMap((r) => {

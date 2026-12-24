@@ -13,7 +13,7 @@ const CAU_HINH = {
   adminToken: 'quan-tri-thu',
   webUrl: 'http://web.thu',
   nganHang: { bankId: '970415', soTaiKhoan: '123456', tenTaiKhoan: 'THU' },
-  gia: { le: { dai_han: 49000, luu_nien: 39000, tieu_han: 29000 }, tronGoi: 69000, moBan: ['dai_han', 'luu_nien'] },
+  gia: { le: { dai_han: 49000, luu_nien: 39000, tieu_han: 29000 }, tronGoi: 69000, moBan: ['dai_han', 'luu_nien'], cung: { le: 19000, tronGoi: 149000 } },
 };
 
 // Trả bài hợp lệ dùng đúng một mã có trong lời nhắn.

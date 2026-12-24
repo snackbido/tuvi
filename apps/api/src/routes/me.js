@@ -30,7 +30,7 @@ module.exports = function taoMe({ db, jobs }) {
     const laSo = new Map();
     for (const d of rows) {
       if (!laSo.has(d.id)) laSo.set(d.id, { id: d.id, ngay: d.ngay, gio: d.gio, gioiTinh: d.gender, bai: [] });
-      laSo.get(d.id).bai.push({ id: d.bai, phan: d.part, namXem: d.view_year, trangThai: d.status });
+      laSo.get(d.id).bai.push({ id: d.bai, phan: d.part, namXem: d.view_year || null, trangThai: d.status });
     }
     res.json([...laSo.values()]);
   });

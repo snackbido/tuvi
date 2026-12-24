@@ -152,4 +152,4 @@ function chonLuat(laSo, kho) {
   return { khop, loi };
 }
 
-module.exports = { chonLuat, kiem, giaiPv };
+module.exports = { chonLuat, kiem, giaiPv, SANG, HAM, tamPhuong, chinhTinhCua };

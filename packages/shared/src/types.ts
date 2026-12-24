@@ -1,5 +1,17 @@
 export type GioiTinh = 'nam' | 'nu';
-export type Phan = 'dai_han' | 'tieu_han' | 'luu_nien';
+export type PhanHan = 'dai_han' | 'tieu_han' | 'luu_nien';
+export type PhanCung =
+  | 'cung_menh' | 'cung_phu_mau' | 'cung_phuc_duc' | 'cung_dien_trach' | 'cung_quan_loc' | 'cung_no_boc'
+  | 'cung_thien_di' | 'cung_tat_ach' | 'cung_tai_bach' | 'cung_tu_tuc' | 'cung_phu_the' | 'cung_huynh_de';
+export type Phan = PhanCung | PhanHan;
+
+/** Tên hiển thị, theo thứ tự hiện trong danh sách bài. */
+export const TEN_PHAN: Record<Phan, string> = {
+  cung_menh: 'Cung Mệnh', cung_phu_mau: 'Cung Phụ Mẫu', cung_phuc_duc: 'Cung Phúc Đức', cung_dien_trach: 'Cung Điền Trạch',
+  cung_quan_loc: 'Cung Quan Lộc', cung_no_boc: 'Cung Nô Bộc', cung_thien_di: 'Cung Thiên Di', cung_tat_ach: 'Cung Tật Ách',
+  cung_tai_bach: 'Cung Tài Bạch', cung_tu_tuc: 'Cung Tử Tức', cung_phu_the: 'Cung Phu Thê', cung_huynh_de: 'Cung Huynh Đệ',
+  dai_han: 'Đại hạn', luu_nien: 'Lưu niên', tieu_han: 'Tiểu hạn',
+};
 
 export interface ThongTinSinh {
   /** Ngày dương lịch, dạng YYYY-M-D */
@@ -65,9 +77,11 @@ export interface BaiLuan {
 export interface XemTruoc { laSo: LaSo; luatKhop: Luat[] }
 export interface LuanMienPhi extends XemTruoc { baiLuan: BaiLuan }
 export interface BangGia {
-  le: Record<Phan, number>;
+  le: Record<PhanHan, number>;
   tronGoi: number;
-  phan: { ma: Phan; moTa: string; moBan: boolean }[];
+  phan: { ma: PhanHan; moTa: string; moBan: boolean }[];
+  /** Bài theo cung: một giá cho mỗi cung và giá gói đủ 12 cung. */
+  cung: { le: number; tronGoi: number; phan: { ma: PhanCung; moTa: string }[] };
 }
 export interface DonHang { code: string; amount: number; qr: string; lienKet: string; giaLap: boolean }
 export type TrangThaiDon = 'cho' | 'da_tra' | 'that_bai' | 'huy';
@@ -77,6 +91,7 @@ export interface LaSoDaMua {
   ngay: string;
   gio: string;
   gioiTinh: GioiTinh;
-  bai: { id: string; phan: Phan; namXem: number; trangThai: TrangThaiBai }[];
+  /** namXem là null với bài theo cung. */
+  bai: { id: string; phan: Phan; namXem: number | null; trangThai: TrangThaiBai }[];
 }
 export interface BaiDaMua { noiDung: BaiLuan; luat: Luat[] }

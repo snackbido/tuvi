@@ -3,30 +3,47 @@ const URL_GOC = process.env.GEMINI_API_BASE || 'https://generativelanguage.googl
 
 // Mô hình quá tải (503) thường hết sau vài giây: chờ rồi gọi lại.
 const CHO_THU_LAI = [3000, 8000, 15000];
+// Có mô hình dự phòng thì không đợi mô hình chính quá lâu.
+const CHO_MO_HINH_CHINH = 60000;
 const nghi = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function goiGemini({ heThong, nguoiDung }, opts = {}) {
   const key = opts.apiKey || process.env.GEMINI_API_KEY;
   if (!key) throw new Error('Thiếu GEMINI_API_KEY (đặt trong biến môi trường của máy chủ).');
   const model = opts.model || process.env.GEMINI_MODEL || 'gemini-3.8-flash';
-  const url = `${URL_GOC}/models/${encodeURIComponent(model)}:generateContent`;
+  const duPhong = opts.fallbackModel ?? process.env.GEMINI_FALLBACK_MODEL;
+  let dung = model; // mô hình thực sự trả bài
   const muc = opts.thinkingLevel || process.env.GEMINI_THINKING_LEVEL || 'low';
-  const goiMotLan = async (body) => {
-    const res = await fetch(url, {
+  const goiMotLan = async (body, timeoutMs) => {
+    const res = await fetch(`${URL_GOC}/models/${encodeURIComponent(dung)}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(opts.timeoutMs || 120000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     const text = await res.text();
     return { ok: res.ok, status: res.status, text };
   };
   const goi = async (body) => {
-    const cho = opts.choThuLai || CHO_THU_LAI;
-    let r = await goiMotLan(body);
-    for (let i = 0; r.status === 503 && i < cho.length; i++) {
-      await nghi(cho[i]);
-      r = await goiMotLan(body);
+    const coDuPhong = duPhong && duPhong !== dung;
+    // Có mô hình dự phòng thì chỉ thử lại một lần rồi chuyển, khỏi bắt người xem chờ lâu.
+    const cho = (opts.choThuLai || CHO_THU_LAI).slice(0, coDuPhong ? 1 : undefined);
+    const toiDa = opts.timeoutMs || 120000;
+    const timeoutMs = coDuPhong ? Math.min(toiDa, CHO_MO_HINH_CHINH) : toiDa;
+    let r;
+    try {
+      r = await goiMotLan(body, timeoutMs);
+      for (let i = 0; r.status === 503 && i < cho.length; i++) {
+        await nghi(cho[i]);
+        r = await goiMotLan(body, timeoutMs);
+      }
+    } catch (e) {
+      // Quá tải cũng có khi là treo, không trả lời: coi như 503.
+      if (e.name !== 'TimeoutError' || !coDuPhong) throw e;
+    }
+    if (coDuPhong && (!r || r.status === 503)) {
+      dung = duPhong;
+      return goi(body);
     }
     return r;
   };
@@ -44,7 +61,7 @@ async function goiGemini({ heThong, nguoiDung }, opts = {}) {
   const data = JSON.parse(r.text);
   const out = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
   if (!out) throw new Error('Gemini không trả nội dung: ' + r.text.slice(0, 300));
-  return { model, text: out, usage: data.usageMetadata };
+  return { model: dung, text: out, usage: data.usageMetadata };
 }
 
 module.exports = { goiGemini };

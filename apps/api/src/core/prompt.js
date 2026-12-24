@@ -1,12 +1,20 @@
 // Bước 3: ghép lá số và các luật đã khớp thành lời nhắn cho mô hình.
 const { CHINH_TINH } = require('./la-so');
+const { CUNG, laPhanCung } = require('./cung');
+const { moTaSatTinh, xetPhaBoi } = require('./sat-tinh');
 
 const MUC_LUAN = ['Tổng quan', 'Tính cách và tài năng', 'Công danh, sự nghiệp', 'Tiền bạc', 'Gia đạo và tình cảm', 'Sức khỏe', 'Vận hạn', 'Lời khuyên'];
 
-// loai 'tong_quat' là bài miễn phí: không có mục Vận hạn, không có khối năm xem.
+// loai 'tong_quat' là bài miễn phí: chỉ tổng quan lá số, không có khối năm xem. Từng cung và vận hạn là bài riêng.
+const MUC_TONG_QUAT = ['Tổng quan', 'Tính cách và tài năng', 'Lời khuyên'];
+const MUC_CUNG = ['Tổng quan', 'Điểm mạnh và điều cần lưu tâm', 'Lời khuyên'];
 const MUC_HAN = ['Tổng quan giai đoạn', 'Công việc và tiền bạc', 'Gia đạo và tình cảm', 'Sức khỏe', 'Lời khuyên'];
 const BAI_HAN = { dai_han: 'đại hạn', luu_nien: 'lưu niên', tieu_han: 'tiểu hạn' };
-const mucCua = (loai) => (BAI_HAN[loai] ? MUC_HAN : loai === 'tong_quat' ? MUC_LUAN.filter((m) => m !== 'Vận hạn') : MUC_LUAN);
+const mucCua = (loai) => {
+  if (BAI_HAN[loai]) return MUC_HAN;
+  if (laPhanCung(loai)) return MUC_CUNG;
+  return loai === 'tong_quat' ? MUC_TONG_QUAT : MUC_LUAN;
+};
 
 const heThongCho = (muc) => `Bạn là người luận giải tử vi cho một trang web. Bạn chỉ được luận từ LÁ SỐ và các LUẬT được đưa bên dưới; không dùng kiến thức ngoài, không bịa sao hay cách cục.
 
@@ -17,9 +25,14 @@ Quy tắc:
 4. Không đoán chết, tai nạn, bệnh nặng, tù tội, tự hại hay chuyện đạo đức của người xem. Luật đánh dấu NHẠY chỉ được nói nhẹ thành lời khuyên giữ gìn sức khỏe, cẩn trọng, làm đúng luật. Mục Sức khỏe chỉ gợi ý giữ gìn chung và khuyên đi khám khi cần.
 5. Không phán xét đức hạnh, chuyện làm lẽ, trinh tiết, "sát phu", "khắc chồng". Với nữ mệnh, dùng lời trung tính như với nam.
 6. Không chép nguyên văn câu phú dài; diễn lại bằng lời thường.
-7. Trả về đúng một đối tượng JSON, không có chữ nào ngoài JSON, theo khuôn:
+7. Khối ĐỐI CHIẾU SÁT TINH đã được tính sẵn, đừng tự tính lại. Trước khi kết luận về một cung, cân ý tốt và ý xấu theo khối này:
+   - Sát tinh thế nặng (hãm) làm giảm ý tốt nhiều hơn; thế nhẹ (sáng) thì ảnh hưởng nhẹ, có khi thành sức bật [NT003]. Sát tinh tại cung nặng hơn sát tinh ở tam hợp, xung chiếu.
+   - Có sao cứu thì nói cả mặt cản trở lẫn mặt được nâng đỡ. Cung không có sát tinh thì đừng nói là bị phá.
+   - Mệnh, Thân có ghi "Thế" thì đưa vào bài và dẫn mã đi kèm; NT007, NT008 chỉ được dẫn cho ý này. Ở các cung khác, chỉ nêu ảnh hưởng của sát tinh khi có luật nhắc tới sao đó và dẫn mã luật ấy.
+   - Diễn đạt thành điều cần lưu tâm và cách xử sự, không dọa, không dùng chữ "sát tinh" mà không giải thích.
+8. Trả về đúng một đối tượng JSON, không có chữ nào ngoài JSON, theo khuôn:
 {"tieuDe": "...", "tomTat": "2-3 câu", "phan": [{"muc": "<tên mục>", "noiDung": "đoạn văn có dẫn [mã luật]", "luat": ["mã", "..."]}], "phe": "một hình ảnh 4-8 chữ gói lá số, kèm một câu giải thích", "luuY": "một câu nhắc đây là tham khảo"}
-Các mục theo thứ tự: ${muc.join('; ')}. Mục nào không có luật thì ghi ngắn là chưa đủ căn cứ.`;
+Các mục theo thứ tự, chép đúng y tên mục: ${muc.join('; ')}. Mục nào có ý, kể cả Lời khuyên, cũng phải có ít nhất một [mã luật] trong noiDung. Mục nào không có luật thì ghi ngắn là chưa đủ căn cứ.`;
 
 function moTaSao(s) {
   let t = s.ten;
@@ -59,10 +72,10 @@ function moTaLaSo(laSo, { boHan, chiHan } = {}) {
 }
 
 const TC = { cat: 'tốt', hung: 'xấu', trung: 'trung tính' };
-function dongLuat(r) {
+function dongLuat(r, laSo) {
   let t = `- [${r.id}] (${TC[r.tc] || r.tc}, ts ${r.ts}${r.nhay ? ', NHẠY' : ''}) ${r.ten}: ${r.y}`;
   if (r.ghi) t += ` Ghi chú: ${r.ghi}`;
-  if (r.phaBoi) t += ` (Cách bị giảm nếu tam phương có: ${r.phaBoi.join(', ')}.)`;
+  if (r.phaBoi) t += ` Đối chiếu sao phá: ${xetPhaBoi(laSo, r).map((x) => `ở ${x.cung} ${x.sao.length ? `cách bị giảm vì có ${x.sao.join(', ')}` : 'không gặp sao phá, cách giữ nguyên'}`).join('; ')}.`;
   return t;
 }
 
@@ -85,20 +98,25 @@ function moTaLuat(laSo, khop) {
   for (const k of keys) {
     out.push(`\n### ${k}`);
     const seen = new Set();
-    nhom.get(k).forEach((r) => { if (!seen.has(r.id)) { seen.add(r.id); out.push(dongLuat(r)); } });
+    nhom.get(k).forEach((r) => { if (!seen.has(r.id)) { seen.add(r.id); out.push(dongLuat(r, laSo)); } });
   }
   return out.join('\n');
 }
 
 function taoPrompt(laSo, khop, { ghiChuThem, loai } = {}) {
   const user = [
-    '## LÁ SỐ', moTaLaSo(laSo, { boHan: loai === 'tong_quat', chiHan: BAI_HAN[loai] ? loai : undefined }),
+    '## LÁ SỐ', moTaLaSo(laSo, { boHan: loai === 'tong_quat' || laPhanCung(loai), chiHan: BAI_HAN[loai] ? loai : undefined }),
+    '', '## ĐỐI CHIẾU SÁT TINH', 'Tính theo sao gốc của lá số. Sát tinh: Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp.',
+    moTaSatTinh(laSo, loai),
     '', '## LUẬT ĐÃ KHỚP VỚI LÁ SỐ', 'Mỗi luật: [mã] (tốt/xấu/trung tính, ts = độ nặng 1–3) tên: ý nghĩa. Nguồn của mọi luật: Tử Vi Đẩu Số Toàn Thư (bản dịch Vũ Tài Lục), đã diễn ý.',
     moTaLuat(laSo, khop),
     ghiChuThem ? `\n## YÊU CẦU THÊM CỦA NGƯỜI XEM\n${ghiChuThem}` : '',
     '\nHãy viết bài luận theo đúng các quy tắc và khuôn JSON.',
   ].join('\n');
-  const rieng = BAI_HAN[loai] ? `\nBài này chỉ luận ${BAI_HAN[loai]} của năm xem. Không luận các giai đoạn khác.` : '';
+  let rieng = '';
+  if (BAI_HAN[loai]) rieng = `\nBài này chỉ luận ${BAI_HAN[loai]} của năm xem. Không luận các giai đoạn khác.`;
+  else if (laPhanCung(loai)) rieng = `\nBài này chỉ luận cung ${CUNG[loai]}. Dùng các cung khác để hiểu thế tam hợp, xung chiếu, nhưng không luận riêng cung nào khác và không nói về vận hạn. Ít luật thì viết ngắn, không kéo dài cho đủ.`;
+  else if (loai === 'tong_quat') rieng = '\nBài này chỉ là tổng quan lá số qua Mệnh và Thân. Không luận riêng từng cung khác và không nói về vận hạn.';
   return { heThong: heThongCho(mucCua(loai)) + rieng, nguoiDung: user };
 }
 
